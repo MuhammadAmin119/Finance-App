@@ -1,9 +1,6 @@
-import 'package:finance_app/screens/home_screen.dart';
 import 'package:finance_app/screens/lock_screen.dart';
 import 'package:finance_app/screens/login_screen.dart';
-import 'package:finance_app/screens/profile_screen.dart';
 import 'package:finance_app/services/storage_service.dart';
-
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 
@@ -21,9 +18,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Finance app',
       theme: ThemeData(colorScheme: ColorScheme.light(primary: Colors.green)),
-      home: ProfileScreen(), //StorageService.malumotOqish('email') != null
-      //     ? LockScreen()
-      //     : LoginScreen(),
+      home: StorageService.malumotOqish('email') != null
+          ? LockScreen()
+          : LoginScreen(),
     );
   }
 }
